@@ -12,9 +12,7 @@ const startServer = async () => {
     await sequelize.authenticate();
     logger.info('✅ Database connected');
 
-    await sequelize.sync();
-    // await sequelize.sync({ force: true });
-    // await sequelize.sync({ alter: true });
+    await sequelize.sync({ alter: true });
     logger.info('✅ Models synchronized');
 
     app.listen(env.port, () => {
