@@ -41,7 +41,7 @@ router.use(authenticate);
  *     responses:
  *       201:
  *         description: Proyecto creado exitosamente
- *      401:
+ *       401:
  *         description: No autorizado
  */
 router
