@@ -3,10 +3,11 @@ import { body } from 'express-validator';
 export const createTaskValidator = [
   body('title')
     .notEmpty()
-    .withMessage('El título es requerido')
+    .withMessage('El título es obligatorio')
     .isLength({ max: 255 })
-    .withMessage('El título debe tener menos de 255 caracteres'),
-
+    .withMessage('El título debe tener menos de 255 caracteres')
+    .isString()
+    .withMessage('El título debe ser un texto'),
   body('description')
     .optional()
     .isString()

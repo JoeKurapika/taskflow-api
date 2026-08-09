@@ -1,26 +1,47 @@
 import Task from '../entities/task.entity.js';
 
 export const create = async (data) => {
-  return await Task.create(data);
+  const task = await Task.create(data);
+  return {
+    id: task.id,
+    title: task.title,
+    description: task.description,
+    completed: task.completed,
+    projectId: task.projectId,
+  };
 };
 
-export const findAllByUser = async (userId) => {
-  return await Task.findAll({
-    where: {
-      userId,
-    },
+export const findAndCountAllByProject = async (
+  projectId,
+  page = 1,
+  limit = 10
+) => {
+  const parsedPage = parseInt(page, 10);
+  const parsedLimit = parseInt(limit, 10);
+  const offset = (parsedPage - 1) * parsedLimit;
+
+  const { count, rows } = await Task.findAndCountAll({
+    where: { projectId },
     attributes: ['id', 'title', 'description', 'completed'],
+    limit: parsedLimit,
+    offset,
     order: [['createdAt', 'DESC']],
   });
+
+  return {
+    items: rows,
+    pagination: {
+      page: parsedPage,
+      limit: parsedLimit,
+      totalItems: count,
+      totalPages: Math.ceil(count / parsedLimit),
+    },
+  };
 };
 
-export const findById = async (id, userId) => {
+export const findByIdAndProject = async (id, projectId) => {
   return await Task.findOne({
-    where: {
-      id,
-      userId,
-    },
-    attributes: ['id', 'title', 'description', 'completed'],
+    where: { id, projectId },
   });
 };
 

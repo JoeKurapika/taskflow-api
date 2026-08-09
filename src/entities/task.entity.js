@@ -25,10 +25,10 @@ Task.init(
       defaultValue: false,
     },
 
-    userId: {
+    projectId: {
       type: DataTypes.UUID,
       allowNull: false,
-      field: 'user_id',
+      field: 'project_id',
     },
   },
   {

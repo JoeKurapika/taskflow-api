@@ -16,7 +16,7 @@ const router = Router();
  *   post:
  *     tags:
  *       - Auth
- *     summary: Registrar un usuario
+ *     summary: Registrar Usuario
  *     requestBody:
  *       required: true
  *       content:
@@ -32,8 +32,10 @@ const router = Router();
  *                 type: string
  *               email:
  *                 type: string
+ *                 example: "jose.espejo@example.com"
  *               password:
  *                 type: string
+ *                 example: "password123"
  *     responses:
  *       201:
  *         description: Usuario registrado
@@ -59,8 +61,10 @@ router.post('/register', registerValidator, validate, register);
  *             properties:
  *               email:
  *                 type: string
+ *                 example: "jose.espejo@example.com"
  *               password:
  *                 type: string
+ *                 example: "password123"
  *     responses:
  *       200:
  *         description: Login exitoso

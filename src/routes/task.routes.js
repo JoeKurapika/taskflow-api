@@ -7,34 +7,58 @@ import {
 } from '../validators/task.validator.js';
 import { validate } from '../middlewares/validation.middleware.js';
 import { authenticate } from '../middlewares/auth.middleware.js';
-import { uuidParamValidator } from '../validators/common.validator.js';
 
 const router = Router();
+router.use(authenticate);
 
 /**
  * @swagger
- * /tasks:
+ * /tasks/{projectId}:
  *   get:
  *     tags:
  *       - Tasks
- *     summary: Obtener todas las tareas del usuario autenticado
+ *     summary: Obtener Tareas (con paginación)
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: projectId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 10
  *     responses:
  *       200:
- *         description: Lista de tareas
+ *         description: Lista paginada de tareas
  */
-router.get('/', authenticate, taskController.getAllTasks);
+router.get('/:projectId', taskController.getAllTasks);
 
 /**
  * @swagger
- * /tasks:
+ * /tasks/{projectId}:
  *   post:
  *     tags:
  *       - Tasks
- *     summary: Crear una nueva tarea
+ *     summary: Crear Tarea
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: projectId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -53,8 +77,7 @@ router.get('/', authenticate, taskController.getAllTasks);
  *         description: Tarea creada
  */
 router.post(
-  '/',
-  authenticate,
+  '/:projectId',
   createTaskValidator,
   validate,
   taskController.createTask
@@ -62,46 +85,16 @@ router.post(
 
 /**
  * @swagger
- * /tasks/{id}:
- *   get:
+ * /tasks/{projectId}:
+ *   patch:
  *     tags:
  *       - Tasks
- *     summary: Obtener una tarea por ID
+ *     summary: Actualizar Tarea
  *     security:
  *       - bearerAuth: []
  *     parameters:
  *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *           format: uuid
- *     responses:
- *       200:
- *         description: Tarea encontrada
- *       404:
- *         description: Tarea no encontrada
- */
-router.get(
-  '/:id',
-  authenticate,
-  uuidParamValidator,
-  validate,
-  taskController.getTask
-);
-
-/**
- * @swagger
- * /tasks/{id}:
- *   put:
- *     tags:
- *       - Tasks
- *     summary: Actualizar una tarea
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
+ *         name: projectId
  *         required: true
  *         schema:
  *           type: string
@@ -112,7 +105,12 @@ router.get(
  *         application/json:
  *           schema:
  *             type: object
+ *             required:
+ *               - id
  *             properties:
+ *               id:
+ *                 type: string
+ *                 format: uuid
  *               title:
  *                 type: string
  *               description:
@@ -121,10 +119,8 @@ router.get(
  *       200:
  *         description: Tarea actualizada
  */
-router.put(
-  '/:id',
-  authenticate,
-  uuidParamValidator,
+router.patch(
+  '/:projectId',
   updateTaskValidator,
   validate,
   taskController.updateTask
@@ -132,60 +128,70 @@ router.put(
 
 /**
  * @swagger
- * /tasks/{id}:
+ * /tasks/{projectId}:
  *   delete:
  *     tags:
  *       - Tasks
- *     summary: Eliminar una tarea
+ *     summary: Eliminar Tarea
  *     security:
  *       - bearerAuth: []
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: projectId
  *         required: true
  *         schema:
  *           type: string
  *           format: uuid
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - id
+ *             properties:
+ *               id:
+ *                 type: string
+ *                 format: uuid
  *     responses:
  *       200:
  *         description: Tarea eliminada
  */
-router.delete(
-  '/:id',
-  authenticate,
-  uuidParamValidator,
-  validate,
-  taskController.deleteTask
-);
+router.delete('/:projectId', taskController.deleteTask);
 
 /**
  * @swagger
- * /tasks/{id}/complete:
+ * /tasks/{projectId}/complete:
  *   patch:
  *     tags:
  *       - Tasks
- *     summary: Marcar una tarea como completada
+ *     summary: Completar Tarea
  *     security:
  *       - bearerAuth: []
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: projectId
  *         required: true
  *         schema:
  *           type: string
  *           format: uuid
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - id
+ *             properties:
+ *               id:
+ *                 type: string
+ *                 format: uuid
  *     responses:
  *       200:
- *         description: Tarea marcada como completada
- *       404:
- *         description: Tarea no encontrada
+ *         description: Tarea completada
  */
-router.patch(
-  '/:id/complete',
-  authenticate,
-  uuidParamValidator,
-  validate,
-  taskController.completeTask
-);
+router.patch('/:projectId/complete', taskController.completeTask);
 
 export default router;
