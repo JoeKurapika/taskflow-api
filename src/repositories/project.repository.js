@@ -5,17 +5,10 @@ export const create = async (data) => {
   return await Project.create(data);
 };
 
-export const findAllByUser = async (userId, page = 1, limit = 10) => {
-  const parsedPage = parseInt(page, 10);
-  const parsedLimit = parseInt(limit, 10);
-  const offset = (parsedPage - 1) * parsedLimit;
+export const findAllByUser = async (userId) => {
   return await Project.findAll({
-    where: {
-      userId,
-    },
+    where: { userId },
     attributes: ['id', 'name', 'description', 'status'],
-    limit: parsedLimit,
-    offset: offset,
     order: [['createdAt', 'DESC']],
   });
 };

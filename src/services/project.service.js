@@ -8,8 +8,8 @@ export const createProject = async (userId, data) => {
   });
 };
 
-export const findAllProjects = async (userId, page = 1, limit = 10) => {
-  return await projectRepository.findAllByUser(userId, page, limit);
+export const findAllProjects = async (userId) => {
+  return await projectRepository.findAllByUser(userId);
 };
 
 export const getProjectWithTasks = async (id, userId) => {
