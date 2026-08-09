@@ -14,22 +14,11 @@ router.use(authenticate);
  *     summary: Obtener Proyectos
  *     security:
  *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: page
- *         schema:
- *           type: integer
- *           default: 1
- *         description: Número de página
- *       - in: query
- *         name: limit
- *         schema:
- *           type: integer
- *           default: 10
- *         description: Cantidad de registros por página
  *     responses:
  *       200:
  *         description: Lista paginada de proyectos obtenida exitosamente
+ *       401:
+ *         description: No autorizado
  *   post:
  *     tags:
  *       - Projects
@@ -52,6 +41,8 @@ router.use(authenticate);
  *     responses:
  *       201:
  *         description: Proyecto creado exitosamente
+ *      401:
+ *         description: No autorizado
  */
 router
   .route('/')
